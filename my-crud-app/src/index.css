@@ -1,15 +1,3 @@
-:root {
-  color-scheme: light;
-  --bg: #020617;
-  --surface: #ffffff;
-  --surface-soft: #f8fafc;
-  --text: #e5e7eb;
-  --text-dark: #0f172a;
-  --text-muted: #cbd5e1;
-  --primary: #3babf6;
-  --border: rgba(255, 255, 255, 0.08);
-}
-
 * {
   box-sizing: border-box;
 }
@@ -21,8 +9,6 @@ html {
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background: rgb(9, 91, 129);
-  color: var(--text);
 }
 
 #root {
@@ -47,4 +33,50 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+/* Default theme variables */
+.theme-light,
+.theme-dark,
+.theme-ocean {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* LIGHT THEME */
+.theme-light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-soft: #e2e8f0;
+  --text: #0f172a;
+  --text-dark: #020617;
+  --text-muted: #475569;
+  --primary: #2563eb;
+  --border: rgba(15, 23, 42, 0.08);
+}
+
+/* DARK THEME */
+.theme-dark {
+  --bg: #020617;
+  --surface: #0f172a;
+  --surface-soft: #1e293b;
+  --text: #e5e7eb;
+  --text-dark: #ffffff;
+  --text-muted: #cbd5e1;
+  --primary: #3b82f6;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+/* OCEAN THEME */
+.theme-neon {
+  --bg: #095b81;
+  --surface: #155e75;
+  --surface-soft: #0f766e;
+  --text: #e0f2fe;
+  --text-dark: #ffffff;
+  --text-muted: #94a3b8;
+  --primary: #22d3ee;
+  --border: rgba(34, 211, 238, 0.3);
 }

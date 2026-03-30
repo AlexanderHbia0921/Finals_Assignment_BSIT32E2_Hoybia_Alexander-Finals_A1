@@ -1,9 +1,31 @@
+import { useTheme } from "../context/ThemeContext";
+
 type HeaderProps = {
   title: string;
   subtitle: string;
 };
 
 export default function Header({ title, subtitle }: HeaderProps) {
+  const { theme } = useTheme();
+
+  const isDark = theme === "dark";
+  const isNeon = theme === "neon";
+
+  
+  const titleColor = isNeon
+    ? "#ffffff"
+    : isDark
+    ? "#f8fafc"
+    : "#0f172a";
+
+  const subtitleColor = isNeon
+    ? "#bae6fd" 
+    : isDark
+    ? "#cbd5e1"
+    : "#475569";
+
+  const accentColor = isNeon ? "#38bdf8" : "#3b82f6";
+
   return (
     <header
       style={{
@@ -14,11 +36,12 @@ export default function Header({ title, subtitle }: HeaderProps) {
       <p
         style={{
           margin: "0 0 10px",
-          color: "#3b82f6",
+          color: accentColor,
           fontWeight: 700,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           fontSize: "0.85rem",
+          textShadow: isNeon ? "0 0 8px rgba(56,189,248,0.8)" : "none",
         }}
       >
         Personal Website
@@ -28,7 +51,11 @@ export default function Header({ title, subtitle }: HeaderProps) {
         style={{
           fontSize: "clamp(2rem, 4vw, 3.2rem)",
           margin: "0 0 12px",
-          color: "#f8fafc",
+          color: titleColor,
+          fontWeight: 800, 
+          textShadow: isNeon
+            ? "0 0 12px rgba(56,189,248,0.5)"
+            : "none",
         }}
       >
         {title}
@@ -38,9 +65,10 @@ export default function Header({ title, subtitle }: HeaderProps) {
         style={{
           maxWidth: "700px",
           margin: "0 auto",
-          color: "#cbd5e1",
+          color: subtitleColor,
           fontSize: "1.05rem",
           lineHeight: 1.7,
+          fontWeight: isNeon ? 500 : 400, 
         }}
       >
         {subtitle}
